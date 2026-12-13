@@ -1,0 +1,23 @@
+# fnox global config (managed by chezmoi; this repo is PUBLIC).
+#
+# Only secret NAMES belong here. Values live in the OS keychain
+# (macOS Keychain / Linux Secret Service), written with:
+#   fnox set --global NAME            # prompts with hidden input
+# Names you do not want public go in ~/fnox.local.toml instead (not managed by
+# chezmoi; fnox loads it for every directory under $HOME).
+#
+# Secrets are never exported into the interactive shell (env = "exec"), so
+# agents started from the shell do not inherit them. Use them per command:
+#   fnox exec -- <cmd>
+# or wrap a mise task: run = "fnox exec -- <cmd>"
+
+default_provider = "keychain"
+env = "exec"
+
+[providers.keychain]
+type = "keychain"
+service = "fnox"
+
+[secrets]
+JQUANTS_API_KEY= { provider = "keychain", value = "JQUANTS_API_KEY" }
+GEMINI_API_KEY = { provider = "keychain", value = "GEMINI_API_KEY" }

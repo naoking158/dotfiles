@@ -4,10 +4,13 @@ go = "latest"
 ruby = "3.4"
 bun = "latest"
 "github:sorah/mairu" = "latest"
-fnox = "latest"
+fnox = "1.52.0"
 pnpm = "latest"
 uv = "latest"
 bats = "1.14.0"
+rust = "latest"
+"npm:@github/copilot-language-server" = "latest"
+"go:github.com/cnosuke/mcp-gemini-grounded-search" = "latest"
 
 [settings]
 experimental = true

@@ -29,6 +29,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     arto.url = "github:arto-app/Arto";
+    # nixpkgs lags mise releases; mise < 2026.12.6 fails GitHub attestation
+    # checks for aqua tools (uv, pnpm). Pinned to a tag because flake.lock is
+    # not tracked by chezmoi, so this line is the only cross-machine pin.
+    mise = {
+      url = "github:jdx/mise/v2026.12.6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-claude-code, nix-darwin, emacs-overlay, xremap-flake, lsp-proxy, nixos-cosmic, ... }@inputs:
