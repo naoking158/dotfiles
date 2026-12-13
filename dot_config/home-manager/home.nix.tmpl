@@ -7,7 +7,7 @@
   home.packages = with pkgs; [
     # Core tools
     chezmoi
-    mise
+    inputs.mise.packages.${pkgs.system}.mise
     gh
     git
     curl
