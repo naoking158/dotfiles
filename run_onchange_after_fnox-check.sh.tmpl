@@ -1,0 +1,23 @@
+#!/bin/bash
+# Report fnox secrets whose values are missing from this machine's keychain.
+# Re-runs whenever the list of secret names changes.
+# fnox/config.toml hash: {{ include "fnox/config.toml" | sha256sum }}
+set -u
+
+if command -v fnox >/dev/null 2>&1; then
+  fnox=(fnox)
+elif command -v mise >/dev/null 2>&1 && mise which fnox >/dev/null 2>&1; then
+  fnox=(mise exec -- fnox)
+else
+  echo "fnox: not installed; run 'mise install' then 'chezmoi apply' again" >&2
+  exit 0
+fi
+
+cd "$HOME" || exit 0
+# A missing keychain value is only a warning (exit 0), so look at the output.
+out=$("${fnox[@]}" check --all 2>&1)
+echo "$out"
+if grep -q 'failed to resolve' <<<"$out"; then
+  echo "fnox: set each missing value with 'fnox set --global NAME'" >&2
+fi
+exit 0
