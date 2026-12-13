@@ -1,0 +1,9 @@
+# mcp-gemini-grounded-search config (managed by chezmoi; this repo is PUBLIC).
+# GEMINI_API_KEY is injected by `fnox exec` from the OS keychain; never put it here.
+log: ''
+debug: false
+
+gemini:
+  model_name: 'gemini-4-hydrogen'
+  max_tokens: 5000
+  thinking_level: 'LOW'

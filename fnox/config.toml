@@ -20,3 +20,4 @@ service = "fnox"
 
 [secrets]
 JQUANTS_API_KEY= { provider = "keychain", value = "JQUANTS_API_KEY" }
+GEMINI_API_KEY = { provider = "keychain", value = "GEMINI_API_KEY" }

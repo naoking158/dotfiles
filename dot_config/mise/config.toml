@@ -10,6 +10,7 @@ uv = "latest"
 bats = "1.14.0"
 rust = "latest"
 "npm:@github/copilot-language-server" = "latest"
+"go:github.com/cnosuke/mcp-gemini-grounded-search" = "latest"
 
 [settings]
 experimental = true
