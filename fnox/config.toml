@@ -19,3 +19,4 @@ type = "keychain"
 service = "fnox"
 
 [secrets]
+JQUANTS_API_KEY= { provider = "keychain", value = "JQUANTS_API_KEY" }
